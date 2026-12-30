@@ -1,0 +1,269 @@
+/* ============================================================
+   MENÚ PRINCIPAL — panel lateral, estilo urbano
+   El HTML lo genera JS/menu.js (buildMainMenu); aquí solo hay estilos.
+   Lo memorable: "Nuevos" y "Ofertas" en tipografía condensada enorme.
+   Todo lo demás es deliberadamente quieto (sin fotos ni iconos
+   decorativos junto a las colecciones).
+
+   Para cambiar la tipografía: edita --font-display (y la fuente en el
+   <link> de Google Fonts de cada página).
+   ============================================================ */
+
+:root {
+  --font-display: 'Barlow Condensed', 'Arial Narrow', 'Impact', sans-serif;
+  --ease-out: cubic-bezier(.22, 1, .36, 1);
+}
+
+/* --- Fondo detrás del panel --- */
+.menu-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 998;
+  background: rgba(14, 14, 14, .62);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .4s var(--ease-out), visibility 0s linear .4s;
+}
+.menu-overlay.open {
+  opacity: 1;
+  visibility: visible;
+  transition-delay: 0s;
+}
+
+/* --- Panel --- */
+.main-menu {
+  --menu-bg: var(--black);
+  --menu-fg: var(--surface);
+  --menu-muted: var(--gray-400);
+  --menu-line: rgba(255,255,255, .14);
+  --menu-accent: var(--brand-on-dark); /* el menú es negro: marcadores y foco en blanco */
+  --menu-pad: 32px;
+
+  position: fixed;
+  inset: 0 auto 0 0;
+  z-index: 999;
+  width: min(440px, 100vw);
+  display: flex;
+  flex-direction: column;
+  background: var(--menu-bg);
+  color: var(--menu-fg);
+  transform: translateX(-100%);
+  visibility: hidden; /* cerrado: sin foco de teclado ni lectores de pantalla */
+  transition: transform .5s var(--ease-out), visibility 0s linear .5s;
+}
+.main-menu.open {
+  transform: none;
+  visibility: visible;
+  transition-delay: 0s;
+}
+
+.main-menu ul { list-style: none; }
+/* :where() = especificidad cero, así no pisa el color propio de cada enlace */
+:where(.main-menu a, .main-menu button) { color: inherit; }
+.main-menu :focus-visible {
+  outline: 2px solid var(--menu-accent);
+  outline-offset: 4px;
+}
+
+/* --- Cabecera --- */
+.mm-head {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px var(--menu-pad);
+  border-bottom: 1px solid var(--menu-line);
+}
+.mm-brand { display: inline-flex; align-items: center; line-height: 0; }
+.mm-brand img { height: 44px; width: auto; }
+
+.mm-close {
+  width: 42px;
+  height: 42px;
+  border: 1px solid var(--menu-line);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  transition: background .25s var(--ease-out), color .25s var(--ease-out), transform .4s var(--ease-out);
+}
+.mm-close:hover {
+  background: var(--menu-fg);
+  color: var(--menu-bg);
+  transform: rotate(90deg);
+}
+
+/* --- Cuerpo --- */
+.mm-body {
+  flex: 1;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 28px var(--menu-pad) 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+/* Marcador de la página actual: cuadrado del color de marca a la izquierda */
+.main-menu [data-route] { position: relative; display: block; }
+.main-menu [data-route][aria-current="page"]::before {
+  content: '';
+  position: absolute;
+  left: -18px;
+  top: 50%;
+  width: 8px;
+  height: 8px;
+  margin-top: -4px;
+  background: var(--menu-accent);
+}
+
+/* --- Destacados --- */
+.mm-feature {
+  font-family: var(--font-display);
+  font-size: clamp(3.6rem, 17vw, 5.4rem);
+  font-weight: 800;
+  line-height: .95;
+  letter-spacing: .005em;
+  text-transform: uppercase;
+  padding: 2px 0;
+  transition: color .25s var(--ease-out), transform .45s var(--ease-out);
+}
+.mm-feature--accent { color: var(--sale-on-dark); } /* "Ofertas": el rojo de los descuentos */
+.mm-feature:hover { transform: translateX(10px); }
+.mm-feature:not(.mm-feature--accent):hover { color: var(--menu-muted); }
+.mm-feature--accent:hover { color: var(--menu-fg); }
+.main-menu .mm-feature[aria-current="page"]::before {
+  left: -20px;
+  width: 11px;
+  height: 11px;
+  margin-top: -5px;
+}
+
+/* --- Colecciones --- */
+.mm-section {
+  border-top: 1px solid var(--menu-line);
+  padding-top: 20px;
+}
+.mm-label {
+  margin-bottom: 10px;
+  font-family: 'Inter', sans-serif;
+  font-size: .85rem;
+  font-weight: 500;
+  color: var(--menu-muted);
+}
+.mm-collections {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 20px;
+}
+.mm-collection {
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 6.6vw, 1.95rem);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: .03em;
+  text-transform: uppercase;
+  padding: 9px 0;
+  transition: color .25s var(--ease-out), transform .35s var(--ease-out);
+}
+.mm-collection:hover { color: var(--menu-muted); transform: translateX(6px); }
+
+/* --- Enlaces secundarios --- */
+.mm-info {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 26px;
+  border-top: 1px solid var(--menu-line);
+  padding-top: 18px;
+}
+.mm-secondary {
+  font-size: .95rem;
+  font-weight: 500;
+  color: var(--menu-muted);
+  padding: 7px 0;
+  transition: color .25s var(--ease-out);
+}
+.mm-secondary:hover,
+.mm-secondary[aria-current="page"] { color: var(--menu-fg); }
+.main-menu .mm-secondary[aria-current="page"]::before { left: -14px; }
+
+/* --- Pie: cuenta + redes --- */
+.mm-foot {
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 20px var(--menu-pad) max(26px, env(safe-area-inset-bottom));
+  border-top: 1px solid var(--menu-line);
+}
+.mm-login {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  padding: 15px;
+  border-radius: var(--radius-sm);
+  background: var(--menu-fg);
+  color: var(--menu-bg);
+  font-weight: 700;
+  font-size: .9rem;
+  transition: background .25s var(--ease-out), color .25s var(--ease-out);
+}
+.main-menu .mm-login { color: var(--menu-bg); }
+.main-menu .mm-login:hover { background: #D9D9D9; color: var(--black); }
+
+.mm-social { display: flex; gap: 10px; }
+.mm-social a {
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--menu-line);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: .95rem;
+  color: var(--menu-muted);
+  transition: color .25s var(--ease-out), border-color .25s var(--ease-out), transform .35s var(--ease-out);
+}
+.mm-social a:hover {
+  color: var(--menu-fg);
+  border-color: var(--menu-fg);
+  transform: translateY(-3px);
+}
+
+/* --- Entrada escalonada al abrir (responde a la acción de la persona).
+   Solo al abrir: al cerrar, el panel sale entero. --- */
+@keyframes mm-item-in {
+  from { opacity: 0; transform: translateX(-22px); }
+  to   { opacity: 1; transform: none; }
+}
+.main-menu.open .mm-item {
+  animation: mm-item-in .6s var(--ease-out) backwards;
+  animation-delay: calc(140ms + var(--i, 0) * 32ms);
+}
+
+/* Bloquea el scroll de la página mientras el menú está abierto */
+body.menu-open { overflow: hidden; }
+
+@media (max-width: 480px) {
+  .main-menu { --menu-pad: 26px; }
+  .mm-head { padding-top: 16px; padding-bottom: 16px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .menu-overlay,
+  .main-menu,
+  .mm-close,
+  .mm-feature,
+  .mm-collection,
+  .mm-secondary,
+  .mm-login,
+  .mm-social a { transition-duration: .01ms; transition-delay: 0s; }
+  .main-menu.open .mm-item { animation: none; }
+  .mm-feature:hover,
+  .mm-collection:hover,
+  .mm-social a:hover,
+  .mm-close:hover { transform: none; }
+}

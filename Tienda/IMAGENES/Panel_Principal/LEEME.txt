@@ -1,0 +1,19 @@
+Coloca aquí las 3 imágenes del carrusel principal (home), con estos
+nombres exactos:
+
+  slide-1.jpg   → diapositiva "VISTE CON ACTITUD" (colección)
+  slide-2.jpg   → diapositiva "HASTA 30% DE DESCUENTO" (ofertas)
+  slide-3.jpg   → diapositiva "RECIBE TU PEDIDO EN 24-72H" (envíos)
+
+Recomendaciones:
+  • Formato vertical/retrato, proporción aprox. 3:4 (ej. 900x1100px)
+  • Peso liviano (idealmente menos de 300-400 KB por foto, formato JPG)
+  • Modelo o prenda centrada, buen contraste con fondo oscuro/bronce
+
+Mientras no coloques un archivo, esa diapositiva mostrará un aviso
+indicando la ruta exacta que falta — no rompe el diseño, es solo una
+guía visual para ti durante la edición.
+
+Puedes usar otro formato (.png, .webp) siempre que cambies también la
+extensión en el atributo src de esa imagen dentro de index.html
+(sección <!-- HERO CAROUSEL -->).

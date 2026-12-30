@@ -1,0 +1,18 @@
+<div class="wishlist-overlay" id="wishlistOverlay" onclick="closeWishlist()"></div>
+<aside class="wishlist-sidebar" id="wishlistSidebar" role="dialog" aria-modal="true" aria-labelledby="wishlistTitle" aria-hidden="true" tabindex="-1">
+  <header class="panel-head">
+    <div class="panel-wrap panel-head-inner">
+      <h3 class="panel-title" id="wishlistTitle">Mis favoritos <span class="panel-count" id="wishlistHeadCount"></span></h3>
+      <button type="button" class="panel-close" onclick="closeWishlist()" aria-label="Cerrar favoritos"><i class="fas fa-times"></i></button>
+    </div>
+  </header>
+
+  <div class="wishlist-body">
+    <div class="panel-wrap wishlist-items" id="wishlistItems">
+      <div class="wishlist-empty">
+        <p>No tienes favoritos aún</p>
+        <a href="#nuevos" class="btn btn-primary" onclick="closeWishlist()">Ver Productos</a>
+      </div>
+    </div>
+  </div>
+</aside>

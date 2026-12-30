@@ -1,0 +1,78 @@
+/* ============================================================
+   PANEL "MI CUENTA" (header). Usa el modal base .size-guide-modal.
+   Lógica en JS/cuenta.js
+   ============================================================ */
+.account-modal { max-width: 420px; text-align: left; }
+
+.account-lead {
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: var(--gray-600);
+  margin-bottom: 18px;
+}
+.account-cta { display: flex; flex-direction: column; gap: 10px; margin-bottom: 22px; }
+.account-btn-secondary {
+  background: transparent;
+  color: var(--black);
+  border: 1.5px solid var(--black);
+}
+.account-btn-secondary:hover { background: var(--black); color: var(--surface); }
+
+.account-user { display: flex; align-items: center; gap: 14px; margin-bottom: 18px; }
+.account-user h3 { margin: 0; }
+.account-avatar {
+  flex-shrink: 0;
+  width: 52px; height: 52px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--black);
+  color: var(--surface);
+  font-family: 'Playfair Display', serif;
+  font-size: 1.4rem;
+  font-weight: 700;
+}
+.account-email { font-size: 0.82rem; color: var(--gray-600); margin-top: 2px; word-break: break-all; }
+
+.account-list { list-style: none; border-top: 1px solid var(--line); }
+.account-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  padding: 14px 4px;
+  border-bottom: 1px solid var(--line);
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-align: left;
+  color: var(--text);
+  transition: var(--transition);
+}
+.account-row i { width: 20px; text-align: center; font-size: 1rem; color: var(--brand); }
+.account-row span { flex: 1; }
+.account-row:not(:disabled):hover { color: var(--brand); padding-left: 10px; }
+.account-row-meta { font-style: normal; font-size: 0.78rem; color: var(--gray-400); }
+.account-row.is-soon { cursor: default; color: var(--gray-400); }
+.account-row.is-soon i { color: var(--gray-400); }
+.account-row-soon {
+  font-style: normal;
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 3px 8px;
+  border: 1px solid var(--line);
+  color: var(--gray-400);
+}
+
+.account-logout {
+  display: flex; align-items: center; justify-content: center; gap: 10px;
+  width: 100%;
+  margin-top: 18px;
+  padding: 13px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--gray-600);
+  border: 1.5px solid var(--line);
+  transition: var(--transition);
+}
+.account-logout:hover { color: var(--black); border-color: var(--black); }

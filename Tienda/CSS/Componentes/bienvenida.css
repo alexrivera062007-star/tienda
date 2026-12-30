@@ -1,0 +1,200 @@
+/* ============================================================
+   OFERTA "10% OFF EN TU PRIMERA COMPRA" (solo clientes registrados)
+   Lógica en JS/bienvenida.js. Dos piezas:
+     .member-offer  -> bloque fijo encima del footer
+     .welcome-card  -> cartel de un solo uso tras crear la cuenta
+   Los números van en la tipografía del menú (--font-display, Barlow Condensed).
+   ============================================================ */
+
+/* ---------- Bloque fijo encima del footer ---------- */
+.member-offer {
+  background: var(--surface);
+  padding: 64px 0;
+  overflow: hidden; /* el ticket entra desde la derecha */
+}
+.member-offer-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 40px 56px;
+  flex-wrap: wrap;
+}
+.mo-greeting { font-size: 0.9rem; font-weight: 600; color: var(--gray-600); margin-bottom: 10px; }
+.mo-title {
+  font-family: var(--font-display);
+  font-weight: 800;
+  text-transform: uppercase;
+  color: var(--black);
+  line-height: 0.92;
+  margin-bottom: 16px;
+}
+.mo-number { display: block; font-size: clamp(4.2rem, 11vw, 7.6rem); letter-spacing: -0.005em; }
+.mo-line   { display: block; font-size: clamp(1.4rem, 3.4vw, 2.1rem); letter-spacing: 0.05em; color: var(--gray-600); }
+.mo-note { font-size: 0.92rem; color: var(--gray-600); max-width: 340px; }
+
+/* Ticket del cupón: negro, con las dos muescas laterales de un cupón de verdad */
+.mo-ticket {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: min(100%, 320px);
+  padding: 26px 28px 24px;
+  background: var(--black);
+  color: var(--surface);
+}
+.mo-ticket::before,
+.mo-ticket::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  width: 22px;
+  height: 22px;
+  margin-top: -11px;
+  border-radius: 50%;
+  background: var(--surface);
+}
+.mo-ticket::before { left: -11px; }
+.mo-ticket::after  { right: -11px; }
+.mo-ticket-label { font-size: 0.78rem; font-weight: 500; color: var(--brand-on-dark); }
+.mo-code {
+  font-family: var(--font-display);
+  font-size: 2.2rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  line-height: 1;
+  padding-bottom: 16px;
+  border-bottom: 1px dashed rgba(255,255,255,0.3);
+  margin-bottom: 6px;
+}
+.mo-copy-btn,
+.wc-copy {
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 12px 16px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  background: var(--surface);
+  color: var(--black);
+  transition: background .25s var(--ease-out), color .25s var(--ease-out);
+}
+.mo-copy-btn:hover,
+.wc-copy:hover { background: #D9D9D9; }
+.mo-copy-btn.is-copied,
+.wc-copy.is-copied { background: var(--white); }
+.mo-copy-btn:focus-visible,
+.wc-copy:focus-visible,
+.wc-cta:focus-visible,
+.wc-close:focus-visible { outline: 2px solid var(--brand-on-dark); outline-offset: 3px; }
+
+/* Revelado: cada pieza sube con un pequeño escalón (--d, en ms); el ticket entra de lado y se asienta */
+.member-offer .mo-reveal {
+  opacity: 0;
+  transform: translateY(26px);
+  transition: opacity .7s var(--ease-out), transform .8s var(--ease-out);
+  transition-delay: calc(var(--d, 0) * 1ms);
+}
+.member-offer .mo-ticket { transform: translateX(56px) rotate(1.6deg); }
+.member-offer.is-visible .mo-reveal { opacity: 1; transform: none; }
+
+/* ---------- Cartel de bienvenida ---------- */
+.welcome-card {
+  position: fixed;
+  left: 24px;
+  bottom: 24px;
+  z-index: 450;
+  width: min(390px, calc(100vw - 32px));
+  padding: 24px 24px 22px;
+  background: var(--black);
+  color: var(--surface);
+  box-shadow: var(--shadow-lg);
+  opacity: 0;
+  transform: translateY(32px) scale(0.97);
+  transition: opacity .5s var(--ease-out), transform .6s var(--ease-out);
+}
+.welcome-card.is-open { opacity: 1; transform: none; }
+.welcome-card.is-closing {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity .3s ease, transform .35s ease;
+}
+
+.wc-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(255,255,255,0.7);
+  transition: color .2s ease, transform .35s var(--ease-out);
+}
+.wc-close:hover { color: var(--white); transform: rotate(90deg); }
+
+.wc-head { display: flex; align-items: center; gap: 12px; padding-right: 30px; font-size: 0.9rem; font-weight: 600; margin-bottom: 18px; }
+.wc-check { flex-shrink: 0; width: 34px; height: 34px; fill: none; stroke: var(--brand-on-dark); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.wc-check circle { stroke-dasharray: 101; stroke-dashoffset: 101; transition: stroke-dashoffset .6s var(--ease-out) .25s; }
+.wc-check path   { stroke-dasharray: 26;  stroke-dashoffset: 26;  transition: stroke-dashoffset .4s var(--ease-out) .75s; }
+.welcome-card.is-open .wc-check circle,
+.welcome-card.is-open .wc-check path { stroke-dashoffset: 0; }
+
+.wc-offer { display: flex; flex-direction: column; margin-bottom: 18px; }
+.wc-number {
+  font-family: var(--font-display);
+  font-size: 4.2rem;
+  font-weight: 800;
+  line-height: 0.9;
+  text-transform: uppercase;
+  color: var(--white);
+}
+.wc-line { margin-top: 6px; font-size: 0.95rem; color: rgba(255,255,255,0.75); }
+
+.wc-code {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 0;
+  margin-bottom: 18px;
+  border-top: 1px dashed rgba(255,255,255,0.3);
+  border-bottom: 1px dashed rgba(255,255,255,0.3);
+}
+.wc-code-label { display: block; font-size: 0.72rem; color: rgba(255,255,255,0.7); margin-bottom: 4px; }
+.wc-code strong { font-family: var(--font-display); font-size: 1.5rem; font-weight: 700; letter-spacing: 0.08em; line-height: 1; white-space: nowrap; }
+.wc-cta { width: 100%; }
+
+/* Los bloques del cartel se revelan en orden, después de que el cartel ya subió */
+.welcome-card .wc-item {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity .5s var(--ease-out), transform .6s var(--ease-out);
+  transition-delay: calc(350ms + var(--i, 0) * 110ms);
+}
+.welcome-card.is-open .wc-item { opacity: 1; transform: none; }
+
+/* En el producto en pantalla completa el bloque fijo no aparece (igual que antes con el newsletter) */
+body.product-view-open .member-offer { display: none; }
+
+@media (max-width: 600px) {
+  .member-offer { padding: 48px 0; }
+  .welcome-card { left: 16px; right: 16px; bottom: 16px; width: auto; }
+  .wc-number { font-size: 3.6rem; }
+  /* con poco ancho el código y el botón tienen que caber en una línea cada uno */
+  .wc-code strong { font-size: 1.3rem; letter-spacing: 0.05em; }
+  .wc-copy { padding: 11px 12px; font-size: 0.76rem; gap: 7px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .member-offer .mo-reveal,
+  .member-offer .mo-ticket,
+  .welcome-card,
+  .welcome-card .wc-item { transform: none; transition: opacity .2s linear; transition-delay: 0s; }
+  .wc-check circle,
+  .wc-check path { transition: none; stroke-dashoffset: 0; }
+  .wc-close:hover { transform: none; }
+}

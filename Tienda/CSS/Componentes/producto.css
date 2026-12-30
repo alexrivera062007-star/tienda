@@ -1,0 +1,345 @@
+.modal-related {
+  grid-area: related;
+  margin-top: 36px;
+  padding-top: 26px;
+  border-top: 1px solid var(--line);
+}
+
+.pdp-section {
+  margin-top: 30px;
+  padding-top: 22px;
+  border-top: 1px solid var(--line);
+}
+.pdp-section-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.98rem;
+  font-weight: 800;
+  color: var(--black);
+  margin-bottom: 16px;
+}
+.pdp-section-title i { color: var(--brand); font-size: 0.9rem; }
+
+/* ============================================================
+   1) COMPLEMENTA EL OUTFIT
+   Tarjetas grandes (antes 108px). El ancho sale de --outfit-w; el "+" se
+   centra sobre la foto usando ese mismo valor (la foto es 4:5 => alto = 1.25 × ancho).
+   Si no caben todas, la fila se desplaza horizontalmente.
+   ============================================================ */
+.outfit-row {
+  --outfit-w: clamp(150px, 13.6vw, 192px);
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  overflow-x: auto;
+  padding-bottom: 12px;
+  scroll-snap-type: x proximity;
+  -webkit-overflow-scrolling: touch;
+}
+.outfit-row::-webkit-scrollbar { height: 6px; }
+.outfit-row::-webkit-scrollbar-thumb { background: var(--line); border-radius: 4px; }
+
+.outfit-item {
+  flex: 0 0 var(--outfit-w);
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  text-align: left;
+  position: relative;
+  scroll-snap-align: start;
+}
+.outfit-thumb {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  border-radius: var(--radius-img);
+  overflow: hidden;
+  background: #f4f4f4;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--gray-400);
+  border: 1.5px solid transparent;
+}
+.outfit-thumb img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
+.outfit-item:not(.is-current):hover .outfit-thumb img { transform: scale(1.05); }
+.outfit-item.is-current .outfit-thumb { border-color: var(--brand); }
+.outfit-current-tag {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  background: rgba(14,14,14,0.78);
+  color: var(--surface);
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-align: center;
+  letter-spacing: 0.03em;
+  padding: 6px 4px;
+}
+.outfit-plus {
+  flex: 0 0 auto;
+  width: 30px; height: 30px;
+  margin-top: calc(var(--outfit-w) * 0.625 - 15px);
+  border-radius: 50%;
+  border: 1.5px solid var(--line);
+  color: var(--gray-600);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.78rem;
+  background: var(--white);
+}
+.outfit-name {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--text);
+  line-height: 1.3;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.outfit-brand {
+  margin-top: 4px;
+  font-size: 0.68rem;
+  line-height: 1.2; /* explícito: el <button> y el <div> no heredan igual y desalineaban los textos */
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gray-400);
+}
+.outfit-price { font-size: 1rem; line-height: 1.2; font-weight: 700; color: var(--brand); }
+.outfit-item:not(.is-current):hover .outfit-thumb { border-color: var(--brand); }
+
+@media (max-width: 480px) {
+  .outfit-row { --outfit-w: 150px; }
+}
+
+/* ============================================================
+   2) VARIAS PERSONAS TAMBIÉN MIRAN (carrusel)
+   ============================================================ */
+.suggest-carousel-wrap { position: relative; }
+.suggest-carousel {
+  display: flex;
+  gap: 20px;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  padding-bottom: 8px;
+  -webkit-overflow-scrolling: touch;
+}
+.suggest-carousel::-webkit-scrollbar { height: 6px; }
+.suggest-carousel::-webkit-scrollbar-thumb { background: var(--line); border-radius: 4px; }
+
+.suggest-card {
+  flex: 0 0 210px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  text-align: left;
+}
+.suggest-thumb {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4/5;
+  border-radius: var(--radius-img);
+  overflow: hidden;
+  background: #f4f4f4;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--gray-400);
+}
+.suggest-thumb img { width: 100%; height: 100%; object-fit: cover; }
+.suggest-card:hover .suggest-thumb { outline: 2px solid var(--brand); }
+.suggest-discount-badge {
+  position: absolute;
+  top: 10px; right: 10px;
+  background: var(--sale);
+  color: var(--white);
+  font-size: 0.7rem;
+  font-weight: 800;
+  padding: 4px 8px;
+  border-radius: var(--radius-sm);
+}
+.suggest-brand {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--gray-400);
+  margin-top: 4px;
+}
+.suggest-name {
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--text);
+  line-height: 1.3;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  min-height: 2.4em;
+}
+.suggest-rating { display: flex; align-items: center; gap: 5px; font-size: 0.74rem; }
+.suggest-rating .stars { color: var(--black); letter-spacing: 1px; font-size: 0.7rem; }
+.suggest-rating .stars .far { color: var(--line); }
+.suggest-rating .count { color: var(--gray-400); }
+.suggest-price-row { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; margin-top: 2px; }
+.suggest-price { font-size: 1.02rem; font-weight: 800; color: var(--black); }
+.suggest-original { font-size: 0.82rem; color: var(--gray-400); text-decoration: line-through; }
+
+.suggest-arrow {
+  position: absolute;
+  top: 42%;
+  transform: translateY(-50%);
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  background: var(--white);
+  box-shadow: var(--shadow);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.85rem;
+  color: var(--black);
+  z-index: 2;
+}
+.suggest-arrow.left { left: -10px; }
+.suggest-arrow.right { right: -10px; }
+.suggest-arrow:hover { background: var(--black); color: var(--surface); }
+
+/* ============================================================
+   3) OPINIONES DE ESTE PRODUCTO
+   ============================================================ */
+.opiniones-empty {
+  text-align: center;
+  padding: 22px 12px;
+  background: var(--surface-light);
+  border-radius: var(--radius);
+}
+.opiniones-empty p { font-size: 0.85rem; color: var(--gray-600); margin-bottom: 12px; }
+
+.opiniones-summary {
+  display: flex;
+  gap: 28px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+  max-width: 680px; /* ocupa solo el lado izquierdo, no todo el ancho del producto */
+}
+.op-score { flex: 0 0 auto; text-align: left; }
+.op-score-num { font-size: 2.2rem; font-weight: 800; color: var(--black); line-height: 1; }
+.op-score-num span { font-size: 1rem; font-weight: 600; color: var(--gray-400); }
+.op-score .stars { color: var(--black); font-size: 0.85rem; letter-spacing: 2px; display: block; margin: 6px 0 4px; }
+.op-score .stars .far { color: var(--line); }
+.op-score-count { font-size: 0.76rem; color: var(--gray-600); }
+
+.op-bars { flex: 1 1 260px; max-width: 320px; min-width: 180px; display: flex; flex-direction: column; gap: 5px; }
+.op-bar-row { display: flex; align-items: center; gap: 8px; font-size: 0.7rem; color: var(--gray-600); }
+.op-bar-row .op-star-label { flex: 0 0 30px; display: flex; align-items: center; gap: 3px; }
+.op-bar-track { flex: 1; height: 6px; border-radius: 4px; background: var(--surface); overflow: hidden; }
+.op-bar-fill { height: 100%; background: var(--black); border-radius: 4px; }
+.op-bar-row .op-bar-count { flex: 0 0 22px; text-align: right; }
+
+.op-fit { flex: 0 0 auto; min-width: 170px; }
+.op-fit-label { font-size: 0.74rem; color: var(--gray-600); margin-bottom: 10px; font-weight: 600; }
+.op-fit-track {
+  position: relative;
+  height: 4px;
+  border-radius: 4px;
+  background: var(--line);
+  margin: 0 4px;
+}
+.op-fit-dot {
+  position: absolute;
+  top: 50%;
+  width: 14px; height: 14px;
+  border-radius: 50%;
+  background: var(--black);
+  transform: translate(-50%,-50%);
+}
+.op-fit-ends { display: flex; justify-content: space-between; font-size: 0.68rem; color: var(--gray-400); margin-top: 8px; }
+
+.op-ai-summary {
+  background: var(--surface-light);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  margin-bottom: 18px;
+}
+.op-ai-summary p { font-size: 0.8rem; color: var(--text); line-height: 1.55; font-style: italic; margin-bottom: 10px; }
+.op-ai-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #1665c1;
+  color: var(--white);
+  font-size: 0.66rem;
+  font-weight: 700;
+  padding: 5px 10px;
+  border-radius: 999px;
+}
+
+.op-reviews-list { display: flex; flex-direction: column; gap: 14px; }
+.op-review-card {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+}
+.op-review-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 6px; }
+.op-review-who { display: flex; align-items: center; gap: 8px; }
+.op-review-name { font-size: 0.82rem; font-weight: 700; color: var(--black); }
+.op-review-date { font-size: 0.68rem; color: var(--gray-400); }
+.op-review-stars { color: var(--black); font-size: 0.72rem; letter-spacing: 1px; }
+.op-review-stars .far { color: var(--line); }
+.op-review-phrase { font-size: 0.82rem; font-weight: 700; margin-bottom: 4px; color: var(--text); }
+.op-review-text { font-size: 0.78rem; color: var(--gray-600); line-height: 1.5; margin-bottom: 8px; }
+.op-review-photo { width: 64px; height: 64px; border-radius: var(--radius-img); object-fit: cover; margin-bottom: 8px; display: block; }
+.op-review-votes { display: flex; align-items: center; gap: 8px; }
+.op-vote-btn {
+  width: 30px; height: 30px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: var(--white);
+  color: var(--gray-600);
+  font-size: 0.7rem;
+  display: flex; align-items: center; justify-content: center;
+}
+.op-vote-btn:hover { border-color: var(--brand); color: var(--brand); }
+.op-vote-btn.active { background: var(--black); color: var(--surface); border-color: var(--black); }
+.op-vote-count { font-size: 0.7rem; color: var(--gray-400); }
+
+.op-show-more {
+  margin-top: 14px;
+  width: 100%;
+  text-align: center;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--brand);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  padding: 8px 0;
+}
+.op-show-more:hover { color: var(--brand-hover); }
+
+/* Selector "¿Cómo te quedó la talla?" dentro del formulario de reseña */
+.review-fit-row { display: flex; gap: 8px; margin-bottom: 4px; }
+.review-fit-btn {
+  flex: 1;
+  padding: 9px 6px;
+  border: 1.5px solid var(--line);
+  border-radius: var(--radius-sm);
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--gray-600);
+  text-align: center;
+  background: var(--white);
+}
+.review-fit-btn.selected { border-color: var(--brand); color: var(--brand); background: var(--brand-soft); }
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width: 600px) {
+  .pdp-section { margin-top: 24px; padding-top: 18px; }
+  .suggest-arrow { display: none; }
+  .suggest-card { flex: 0 0 165px; }
+  .opiniones-summary { gap: 20px; }
+  .op-score-num { font-size: 1.9rem; }
+  .op-fit { min-width: 140px; }
+}

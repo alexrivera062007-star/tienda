@@ -1,0 +1,184 @@
+/* ============================================================
+   PANELES A PANTALLA COMPLETA: "Mi carrito" y "Mis favoritos"
+   Aquí va lo que comparten: la estructura del panel, la cabecera,
+   el botón de cerrar, la etiqueta de oferta y los estados vacíos.
+   Lo propio de cada uno está en carrito.css y favoritos.css.
+   ============================================================ */
+
+.cart-sidebar,
+.wishlist-sidebar {
+  position: fixed;
+  inset: 0;
+  z-index: 201;
+  display: flex;
+  flex-direction: column;
+  background: var(--white);
+  transform: translateX(100%);
+  visibility: hidden; /* cerrado: fuera del orden de tabulación y de los lectores de pantalla */
+  transition: transform .45s var(--ease-out), visibility 0s linear .45s;
+}
+.cart-sidebar.open,
+.wishlist-sidebar.open {
+  transform: none;
+  visibility: visible;
+  transition-delay: 0s;
+}
+
+/* Contenedor centrado: cabecera y contenido comparten el mismo ancho */
+.panel-wrap {
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* ---------- Cabecera ---------- */
+.panel-head { flex-shrink: 0; border-bottom: 1px solid var(--line); background: var(--white); }
+.panel-head-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 84px; /* misma altura que el header del sitio */
+}
+.panel-title { font-family: 'Playfair Display', serif; font-size: 1.7rem; font-weight: 700; color: var(--text); }
+.panel-count { margin-left: 6px; font-family: 'Inter', sans-serif; font-size: 1rem; font-weight: 500; color: var(--gray-600); }
+.panel-close {
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--line);
+  color: var(--text);
+  font-size: 1.05rem;
+  transition: background .25s var(--ease-out), color .25s var(--ease-out), border-color .25s var(--ease-out), transform .4s var(--ease-out);
+}
+.panel-close:hover { background: var(--black); color: var(--white); border-color: var(--black); transform: rotate(90deg); }
+.cart-sidebar:focus,
+.wishlist-sidebar:focus { outline: none; }
+.panel-close:focus-visible,
+.cart-sidebar button:focus-visible,
+.wishlist-sidebar button:focus-visible,
+.cart-sidebar a:focus-visible,
+.wishlist-sidebar a:focus-visible { outline: 2px solid var(--black); outline-offset: 2px; }
+
+/* ---------- Etiqueta de oferta (-27%…): siempre roja ---------- */
+.tag-sale {
+  display: inline-block;
+  padding: 3px 7px;
+  background: var(--sale);
+  color: var(--white);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 1.2;
+}
+
+/* ---------- Entrada escalonada de lo que contiene el panel al abrirse ---------- */
+@keyframes panel-item-in {
+  from { opacity: 0; transform: translateY(18px); }
+  to   { opacity: 1; transform: none; }
+}
+.is-entering {
+  animation: panel-item-in .55s var(--ease-out) backwards;
+  animation-delay: calc(160ms + var(--i, 0) * 60ms);
+}
+
+/* ---------- Estado vacío (carrito y favoritos) ---------- */
+.cart-empty,
+.wishlist-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 100%;
+  padding: 56px 20px 72px;
+  text-align: center;
+  color: var(--gray-600);
+}
+.cart-empty-icon,
+.wishlist-empty-icon {
+  width: 88px;
+  height: 88px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 8px;
+  background: var(--surface);
+  color: var(--text);
+  font-size: 2rem;
+}
+.cart-empty h3,
+.wishlist-empty h3 { font-family: 'Playfair Display', serif; font-size: 1.5rem; font-weight: 700; color: var(--text); }
+.cart-empty p,
+.wishlist-empty p { max-width: 400px; font-size: 0.95rem; line-height: 1.55; }
+.cart-empty .btn,
+.wishlist-empty .btn { margin-top: 8px; }
+/* el título de las sugerencias también es un <p>: sin esto heredaba el max-width de arriba y quedaba corrido a la izquierda */
+.cart-empty .empty-suggestions-title,
+.wishlist-empty .empty-suggestions-title { max-width: none; }
+
+/* "Quizás te interese" dentro del estado vacío */
+.empty-suggestions { width: 100%; max-width: 760px; margin-top: 36px; text-align: left; }
+.empty-suggestions-title {
+  margin-bottom: 16px;
+  text-align: center;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text);
+}
+.empty-suggestions-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.es-item {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px;
+  text-align: left;
+  background: var(--surface-light);
+  border-radius: var(--radius-img);
+  transition: var(--transition);
+}
+.es-item:hover { box-shadow: var(--shadow); transform: translateY(-3px); }
+.es-img {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #eee;
+  border-radius: var(--radius-img);
+  color: var(--gray-400);
+}
+.es-img img { width: 100%; height: 100%; object-fit: cover; }
+.es-name {
+  font-size: 0.78rem;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--text);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.es-price { font-size: 0.82rem; font-weight: 700; color: var(--text); }
+
+@media (max-width: 900px) {
+  .panel-wrap { padding: 0 16px; }
+  .panel-head-inner { height: 68px; }
+  .panel-title { font-size: 1.4rem; }
+  .panel-close { width: 40px; height: 40px; }
+  .empty-suggestions-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cart-sidebar,
+  .wishlist-sidebar { transition-duration: .01ms; }
+  .is-entering { animation: none; }
+  .panel-close:hover { transform: none; }
+}

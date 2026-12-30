@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>DERECK — Buzos</title>
+  <meta name="description" content="DERECK Urban Style — Comodidad y abrigo urbano para el día a día."/>
+  <link rel="icon" type="image/png" href="../../IMAGENES/Logo/favicon.png"/>
+  <link rel="stylesheet" href="../../CSS/Panel_Principal/styles.css"/>
+  <link rel="stylesheet" href="../../CSS/Componentes/paneles.css"/>
+  <link rel="stylesheet" href="../../CSS/Componentes/carrito.css"/>
+  <link rel="stylesheet" href="../../CSS/Componentes/favoritos.css"/>
+  <link rel="stylesheet" href="../../CSS/Componentes/producto.css"/>
+  <link rel="stylesheet" href="../../CSS/Componentes/menu.css"/>
+  <link rel="stylesheet" href="../../CSS/Componentes/cuenta.css"/>
+  <link rel="stylesheet" href="../../CSS/Componentes/bienvenida.css"/>
+  <link rel="stylesheet" href="../../CSS/Componentes/transiciones.css"/>
+  <link rel="stylesheet" href="../../CSS/Categorias/jeans.css"/>
+  <link rel="stylesheet" href="../../CSS/Categorias/buzo.css"/>
+  <link rel="stylesheet" href="../../CSS/Categorias/polo.css"/>
+  <link rel="stylesheet" href="../../CSS/Categorias/polera.css"/>
+  <link rel="stylesheet" href="../../CSS/Categorias/casaca.css"/>
+  <link rel="stylesheet" href="../../CSS/Categorias/short.css"/>
+  <link rel="stylesheet" href="../../CSS/Categorias/zapatilla.css"/>
+  <link rel="stylesheet" href="../../CSS/Categorias/gorra.css"/>
+  <link rel="stylesheet" href="../../CSS/Categorias/ofertas.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700;800;900&family=Inter:wght@300;400;500;600;700;800&family=Barlow+Condensed:wght@700;800&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="header" id="header">
+    <div class="header-inner">
+      <button class="hamburger" id="hamburgerBtn" aria-label="Abrir menú" aria-controls="mainMenu" aria-expanded="false">
+        <span class="hamburger-icon"><span></span><span></span><span></span></span>
+        <span class="hamburger-text">Menú</span>
+      </button>
+
+      <a href="../../HTML/Panel_Principal/index.html" class="logo-link">
+        <img src="../../IMAGENES/Logo/logo-drk.png" alt="DRK Estilo Urbano" class="logo-img"/>
+      </a>
+
+      <!-- Search Bar: ahora fija dentro del header, como en Falabella -->
+      <div class="search-bar" id="searchBar">
+        <button class="search-bar-icon" id="searchBtn" aria-label="Buscar" onclick="document.getElementById('searchInput').focus()"><i class="fas fa-search"></i></button>
+        <input type="text" placeholder="Buscar producto..." id="searchInput"/>
+        <button class="search-bar-clear" aria-label="Limpiar búsqueda" onclick="const i=document.getElementById('searchInput'); i.value=''; i.dispatchEvent(new Event('input')); i.focus();"><i class="fas fa-times"></i></button>
+      </div>
+
+      <div class="header-actions">
+        <button class="header-action login-btn" aria-label="Iniciar sesión" onclick="openLoginModal()">
+          <i class="fas fa-right-to-bracket" aria-hidden="true"></i>
+          <span class="header-action-label">Inicia sesión</span>
+        </button>
+        <button class="header-action account-btn" id="accountBtn" aria-label="Mi cuenta" aria-haspopup="dialog" aria-expanded="false" onclick="openAccountPanel()">
+          <i class="fas fa-user" aria-hidden="true"></i>
+          <span class="header-action-label" id="accountLabel">Mi cuenta</span>
+        </button>
+        <button class="header-action wishlist-btn" aria-label="Favoritos">
+          <i class="fas fa-heart" aria-hidden="true"></i>
+          <span class="header-action-label">Favoritos</span>
+          <span class="badge" id="wishlistCount">0</span>
+        </button>
+        <button class="header-action cart-btn" aria-label="Carrito" id="cartToggle">
+          <i class="fas fa-cart-shopping" aria-hidden="true"></i>
+          <span class="header-action-label">Carrito</span>
+          <span class="badge" id="cartCount">0</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Menú principal: el contenido lo genera JS/menu.js (una sola definición para todas las páginas) -->
+    <div class="menu-overlay" id="menuOverlay"></div>
+    <nav class="main-menu" id="mainMenu" aria-label="Menú principal"></nav>
+  </header>
+<section class="categories-strip" id="coleccion">
+    <div class="container">
+    <div class="category-pills-wrap">
+        <button type="button" class="pills-arrow left" onclick="scrollCategoryPills(-1)" aria-label="Ver categorías anteriores"><i class="fas fa-chevron-left"></i></button>
+        <div class="category-pills" id="categoryPillsTrack">
+    <a href="../../HTML/Panel_Principal/index.html" class="pill">Todos</a>
+    <a href="../../HTML/Categorias/jeans.html" class="pill">Jeans</a>
+    <a href="../../HTML/Categorias/buzos.html" class="pill active">Buzos</a>
+    <a href="../../HTML/Categorias/polos.html" class="pill">Polos</a>
+    <a href="../../HTML/Categorias/poleras.html" class="pill">Poleras</a>
+    <a href="../../HTML/Categorias/casacas.html" class="pill">Casacas</a>
+    <a href="../../HTML/Categorias/shorts.html" class="pill">Shorts</a>
+    <a href="../../HTML/Categorias/zapatillas.html" class="pill">Zapatillas</a>
+    <a href="../../HTML/Categorias/gorras.html" class="pill">Gorras</a>
+    <a href="../../HTML/Categorias/ofertas.html" class="pill">Ofertas</a>
+      </div>
+      <button type="button" class="pills-arrow right" onclick="scrollCategoryPills(1)" aria-label="Ver más categorías"><i class="fas fa-chevron-right"></i></button>
+      </div>
+    </div>
+  </section>
+  
+  <div id="pageContent">
+
+  <!-- PRODUCTS GRID -->
+  <section class="products-section cat-buzo" id="nuevos">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <p class="section-eyebrow">Catálogo</p>
+          <h2>Buzos</h2>
+        </div>
+        <div class="sort-select">
+          <select id="sortSelect">
+            <option value="default">Ordenar por</option>
+            <option value="price-asc">Menor precio</option>
+            <option value="price-desc">Mayor precio</option>
+            <option value="name">Nombre A-Z</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="products-grid" id="productsGrid">
+
+<div class="product-card"
+             data-category="buzo"
+             data-price="159"
+             data-name="Buzo Crown Premium"
+             data-colors="Negro,Gris,Azul Marino"
+             data-sizes="S,M,L,XL"
+             data-img="../../IMAGENES/Productos/Buzos/5.jpeg"
+             data-img2="../../IMAGENES/productos/Buzos/2.jpeg"
+             data-img3="../../IMAGENES/productos/Buzos/3.jpeg"
+             data-img4="../../IMAGENES/productos/Buzos/4.jpeg">
+          <div class="product-image-wrap">
+            <img class="product-img" src="../../IMAGENES/Productos/Buzos/2.jpeg" alt="Buzo Crown Premium"/>
+            <div class="product-overlay">
+              <button class="quick-add" onclick="openProductModal(this)">
+                <i class="fab fa-whatsapp"></i> Comprar
+              </button>
+            </div>
+            <button class="wishlist-heart" onclick="toggleWishlist(this)" aria-label="Guardar"><i class="far fa-heart"></i></button>
+            <span class="product-tag">Nuevo</span>
+          </div>
+          <div class="product-info">
+            <h3 class="product-name">Buzo Crown Premium</h3>
+            <p class="product-price">S/ 159</p>
+          </div>
+        </div>
+
+<div class="product-card"
+             data-category="buzo"
+             data-price="149"
+             data-name="Buzo Oversize"
+             data-colors="Negro,Gris,Azul Marino"
+             data-sizes="S,M,L,XL"
+             data-img="../../IMAGENES/Productos/Buzos/3.jpeg"
+             data-img2="../../IMAGENES/Productos/Buzos/11.jpeg"
+             data-img3="../../IMAGENES/Productos/Buzos/12.jpeg"
+             data-img4="../../IMAGENES/Productos/Buzos/13.jpeg">
+          <div class="product-image-wrap">
+            <img class="product-img" src="../../IMAGENES/Productos/Buzos/3.jpeg" alt="Buzo Oversize"/>
+            <div class="product-overlay">
+              <button class="quick-add" onclick="openProductModal(this)">
+                <i class="fab fa-whatsapp"></i> Comprar
+              </button>
+            </div>
+            <button class="wishlist-heart" onclick="toggleWishlist(this)" aria-label="Guardar"><i class="far fa-heart"></i></button>
+            
+          </div>
+          <div class="product-info">
+            <h3 class="product-name">Buzo Oversize</h3>
+            <p class="product-price">S/ 149</p>
+          </div>
+        </div>
+
+<div class="product-card"
+             data-category="buzo"
+             data-price="129"
+             data-name="Buzo Heritage"
+             data-colors="Negro,Gris,Azul Marino"
+             data-sizes="S,M,L,XL"
+             data-img="../../IMAGENES/Productos/Buzos/13.jpeg"
+             data-img2="../../IMAGENES/productos/Buzos/10.jpeg"
+             data-img3="../../IMAGENES/productos/Buzos/11jpeg"
+             data-img4="../../IMAGENES/productos/Buzos/12jpeg">
+          <div class="product-image-wrap">
+            <img class="product-img" src="../../IMAGENES/Productos/Buzos/4.jpeg" alt="Buzo Heritage"/>
+            <div class="product-overlay">
+              <button class="quick-add" onclick="openProductModal(this)">
+                <i class="fab fa-whatsapp"></i> Comprar
+              </button>
+            </div>
+            <button class="wishlist-heart" onclick="toggleWishlist(this)" aria-label="Guardar"><i class="far fa-heart"></i></button>
+            
+          </div>
+          <div class="product-info">
+            <h3 class="product-name">Buzo Heritage</h3>
+            <p class="product-price">S/ 129</p>
+          </div>
+        </div>
+
+<div class="product-card"
+             data-category="buzo"
+             data-price="129"
+             data-name="Buzo Urban Fit"
+             data-colors="Negro,Gris,Azul Marino"
+             data-sizes="S,M,L,XL"
+             data-img="../../IMAGENES/Productos/Buzos/7.jpeg"
+             data-img2="../../IMAGENES/productos/Buzos/2.jpeg"
+             data-img3="../../IMAGENES/productos/Buzos/3.jpeg"
+             data-img4="../../IMAGENES/productos/Buzos/4.jpeg">
+          <div class="product-image-wrap">
+            <img class="product-img" src="../../IMAGENES/Productos/Buzos/5.jpeg" alt="Buzo Urban Fit"/>
+            <div class="product-overlay">
+              <button class="quick-add" onclick="openProductModal(this)">
+                <i class="fab fa-whatsapp"></i> Comprar
+              </button>
+            </div>
+            <button class="wishlist-heart" onclick="toggleWishlist(this)" aria-label="Guardar"><i class="far fa-heart"></i></button>
+            
+          </div>
+          <div class="product-info">
+            <h3 class="product-name">Buzo Urban Fit</h3>
+            <p class="product-price">S/ 129</p>
+          </div>
+        </div>
+
+<div class="product-card"
+             data-category="buzo"
+             data-price="129"
+             data-name="Buzo Essential"
+             data-colors="Negro,Gris,Azul Marino"
+             data-sizes="S,M,L,XL"
+             data-img="../../IMAGENES/Productos/Buzos/5.jpeg"
+             data-img2="../../IMAGENES/productos/Buzos/2.jpeg"
+             data-img3="../../IMAGENES/productos/Buzos/3.jpeg"
+             data-img4="../../IMAGENES/productos/Buzos/4.jpeg">
+          <div class="product-image-wrap">
+            <img class="product-img" src="../../IMAGENES/Productos/Buzos/6.jpeg" alt="Buzo Essential"/>
+            <div class="product-overlay">
+              <button class="quick-add" onclick="openProductModal(this)">
+                <i class="fab fa-whatsapp"></i> Comprar
+              </button>
+            </div>
+            <button class="wishlist-heart" onclick="toggleWishlist(this)" aria-label="Guardar"><i class="far fa-heart"></i></button>
+            
+          </div>
+          <div class="product-info">
+            <h3 class="product-name">Buzo Essential</h3>
+            <p class="product-price">S/ 129</p>
+          </div>
+        </div>
+
+<div class="product-card"
+             data-category="buzo"
+             data-price="139"
+             data-name="Buzo Street Style"
+             data-colors="Negro,Gris,Azul Marino"
+             data-sizes="S,M,L,XL"
+             data-img="../../IMAGENES/Productos/Buzos/7.jpeg"
+             data-img2="../../IMAGENES/productos/Buzos/2.jpeg"
+             data-img3="../../IMAGENES/productos/Buzos/3.jpeg"
+             data-img4="../../IMAGENES/productos/Buzos/.jpeg">
+          <div class="product-image-wrap">
+            <img class="product-img" src="../../IMAGENES/Productos/Buzos/7.jpeg" alt="Buzo Street Style"/>
+            <div class="product-overlay">
+              <button class="quick-add" onclick="openProductModal(this)">
+                <i class="fab fa-whatsapp"></i> Comprar
+              </button>
+            </div>
+            <button class="wishlist-heart" onclick="toggleWishlist(this)" aria-label="Guardar"><i class="far fa-heart"></i></button>
+            
+          </div>
+          <div class="product-info">
+            <h3 class="product-name">Buzo Street Style</h3>
+            <p class="product-price">S/ 139</p>
+          </div>
+        </div>
+
+<div class="product-card"
+             data-category="buzo"
+             data-price="139"
+             data-name="Buzo Classic Fit"
+             data-colors="Negro,Gris,Azul Marino"
+             data-sizes="S,M,L,XL"
+             data-img="../../IMAGENES/Productos/Buzos/13.jpeg"
+             data-img2="../../IMAGENES/productos/Buzos/2.jpeg"
+             data-img3="../../IMAGENES/productos/Buzos/3.jpeg"
+             data-img4="../../IMAGENES/productos/Buzos/4.jpeg">
+          <div class="product-image-wrap">
+            <img class="product-img" src="../../IMAGENES/Productos/Buzos/8.jpeg" alt="Buzo Classic Fit"/>
+            <div class="product-overlay">
+              <button class="quick-add" onclick="openProductModal(this)">
+                <i class="fab fa-whatsapp"></i> Comprar
+              </button>
+            </div>
+            <button class="wishlist-heart" onclick="toggleWishlist(this)" aria-label="Guardar"><i class="far fa-heart"></i></button>
+            
+          </div>
+          <div class="product-info">
+            <h3 class="product-name">Buzo Classic Fit</h3>
+            <p class="product-price">S/ 139</p>
+          </div>
+        </div>
+
+<div class="product-card"
+             data-category="buzo"
+             data-price="159"
+             data-name="Buzo Comfort"
+             data-colors="Negro,Gris,Azul Marino"
+             data-sizes="S,M,L,XL"
+             data-img="../../IMAGENES/Productos/Buzos/11.jpeg"
+             data-img2="../../IMAGENES/productos/Buzos/2.jpeg"
+             data-img3="../../IMAGENES/productos/Buzos/3.jpeg"
+             data-img4="../../IMAGENES/productos/Buzos/4.jpeg">
+          <div class="product-image-wrap">
+            <img class="product-img" src="../../IMAGENES/Productos/Buzos/9.jpeg" alt="Buzo Comfort"/>
+            <div class="product-overlay">
+              <button class="quick-add" onclick="openProductModal(this)">
+                <i class="fab fa-whatsapp"></i> Comprar
+              </button>
+            </div>
+            <button class="wishlist-heart" onclick="toggleWishlist(this)" aria-label="Guardar"><i class="far fa-heart"></i></button>
+            
+          </div>
+          <div class="product-info">
+            <h3 class="product-name">Buzo Comfort</h3>
+            <p class="product-price">S/ 159</p>
+          </div>
+        </div>
+
+<div class="product-card"
+             data-category="buzo"
+             data-price="159"
+             data-name="Buzo Tech Fleece"
+             data-colors="Negro,Gris,Azul Marino"
+             data-sizes="S,M,L,XL"
+             data-img="../../IMAGENES/Productos/Buzos/buzo-tech-fleece.jpeg"
+             data-img2="../../IMAGENES/productos/Buzos/2.jpeg"
+             data-img3="../../IMAGENES/productos/Buzos/3.jpeg"
+             data-img4="../../IMAGENES/productos/Buzos/4.jpeg">
+          <div class="product-image-wrap">
+            <img class="product-img" src="../../IMAGENES/Productos/Buzos/10.jpeg" alt="Buzo Tech Fleece"/>
+            <div class="product-overlay">
+              <button class="quick-add" onclick="openProductModal(this)">
+                <i class="fab fa-whatsapp"></i> Comprar
+              </button>
+            </div>
+            <button class="wishlist-heart" onclick="toggleWishlist(this)" aria-label="Guardar"><i class="far fa-heart"></i></button>
+            
+          </div>
+          <div class="product-info">
+            <h3 class="product-name">Buzo Tech Fleece</h3>
+            <p class="product-price">S/ 159</p>
+          </div>
+        </div>
+
+<div class="product-card"
+             data-category="buzo"
+             data-price="129"
+             data-name="Buzo Minimal"
+             data-colors="Negro,Gris,Azul Marino"
+             data-sizes="S,M,L,XL"
+             data-img="../../IMAGENES/Productos/Buzos/14.jpeg"
+             data-img2="../../IMAGENES/productos/Buzos/2.jpeg"
+             data-img3="../../IMAGENES/productos/Buzos/3.jpeg"
+             data-img4="../../IMAGENES/productos/Buzos/4.jpeg">
+          <div class="product-image-wrap">
+            <img class="product-img" src="../../IMAGENES/Productos/Buzos/11.jpeg" alt="Buzo Minimal"/>
+            <div class="product-overlay">
+              <button class="quick-add" onclick="openProductModal(this)">
+                <i class="fab fa-whatsapp"></i> Comprar
+              </button>
+            </div>
+            <button class="wishlist-heart" onclick="toggleWishlist(this)" aria-label="Guardar"><i class="far fa-heart"></i></button>
+            
+          </div>
+          <div class="product-info">
+            <h3 class="product-name">Buzo Minimal</h3>
+            <p class="product-price">S/ 129</p>
+          </div>
+        </div>
+
+<div class="product-card"
+             data-category="buzo"
+             data-price="159"
+             data-name="Buzo Sport"
+             data-colors="Negro,Gris,Azul Marino"
+             data-sizes="S,M,L,XL"
+             data-img="../../IMAGENES/Productos/Buzos/12.jpeg"
+             data-img2="../../IMAGENES/productos/Buzos/2.jpeg"
+             data-img3="../../IMAGENES/productos/Buzos/3.jpeg"
+             data-img4="../../IMAGENES/productos/Buzos/4.jpeg">
+          <div class="product-image-wrap">
+            <img class="product-img" src="../../IMAGENES/Productos/Buzos/12.jpeg" alt="Buzo Sport"/>
+            <div class="product-overlay">
+              <button class="quick-add" onclick="openProductModal(this)">
+                <i class="fab fa-whatsapp"></i> Comprar
+              </button>
+            </div>
+            <button class="wishlist-heart" onclick="toggleWishlist(this)" aria-label="Guardar"><i class="far fa-heart"></i></button>
+            
+          </div>
+          <div class="product-info">
+            <h3 class="product-name">Buzo Sport</h3>
+            <p class="product-price">S/ 159</p>
+          </div>
+        </div>
+
+<div class="product-card"
+             data-category="buzo"
+             data-price="139"
+             data-name="Buzo Relax Fit"
+             data-colors="Negro,Gris,Azul Marino"
+             data-sizes="S,M,L,XL"
+             data-img="../../IMAGENES/Productos/Buzos/buzo-relax-fit.jpeg"
+             data-img2="../../IMAGENES/productos/Buzos/2.jpeg"
+             data-img3="../../IMAGENES/productos/Buzos/3.jpeg"
+             data-img4="../../IMAGENES/productos/Buzos/4.jpeg">
+          <div class="product-image-wrap">
+            <img class="product-img" src="../../IMAGENES/Productos/Buzos/13.jpeg" alt="Buzo Relax Fit"/>
+            <div class="product-overlay">
+              <button class="quick-add" onclick="openProductModal(this)">
+                <i class="fab fa-whatsapp"></i> Comprar
+              </button>
+            </div>
+            <button class="wishlist-heart" onclick="toggleWishlist(this)" aria-label="Guardar"><i class="far fa-heart"></i></button>
+            
+          </div>
+          <div class="product-info">
+            <h3 class="product-name">Buzo Relax Fit</h3>
+            <p class="product-price">S/ 139</p>
+          </div>
+        </div>
+
+<div class="product-card"
+             data-category="buzo"
+             data-price="169"
+             data-name="Buzo Bold"
+             data-colors="Negro,Gris,Azul Marino"
+             data-sizes="S,M,L,XL"
+             data-img="../../IMAGENES/Productos/Buzos/8.jpeg"
+             data-img2="../../IMAGENES/productos/Buzos/2.jpeg"
+             data-img3="../../IMAGENES/productos/Buzos/3.jpeg"
+             data-img4="../../IMAGENES/productos/Buzos/4.jpeg">
+          <div class="product-image-wrap">
+            <img class="product-img" src="../../IMAGENES/Productos/Buzos/14.jpeg" alt="Buzo Bold"/>
+            <div class="product-overlay">
+              <button class="quick-add" onclick="openProductModal(this)">
+                <i class="fab fa-whatsapp"></i> Comprar
+              </button>
+            </div>
+            <button class="wishlist-heart" onclick="toggleWishlist(this)" aria-label="Guardar"><i class="far fa-heart"></i></button>
+            
+          </div>
+          <div class="product-info">
+            <h3 class="product-name">Buzo Bold</h3>
+            <p class="product-price">S/ 169</p>
+          </div>
+        </div>
+
+<div class="product-card"
+             data-category="buzo"
+             data-price="169"
+             data-name="Buzo Signature"
+             data-colors="Negro,Gris,Azul Marino"
+             data-sizes="S,M,L,XL"
+             data-img="../../IMAGENES/Productos/Buzos/1.jpeg"
+             data-img2="../../IMAGENES/productos/Buzos/2.jpeg"
+             data-img3="../../IMAGENES/productos/Buzos/3.jpeg"
+             data-img4="../../IMAGENES/productos/Buzos/4.jpeg">
+          <div class="product-image-wrap">
+            <img class="product-img" src="../../IMAGENES/Productos/Buzos/14.jpeg" alt="Buzo Signature"/>
+            <div class="product-overlay">
+              <button class="quick-add" onclick="openProductModal(this)">
+                <i class="fab fa-whatsapp"></i> Comprar
+              </button>
+            </div>
+            <button class="wishlist-heart" onclick="toggleWishlist(this)" aria-label="Guardar"><i class="far fa-heart"></i></button>
+            
+          </div>
+          <div class="product-info">
+            <h3 class="product-name">Buzo Signature</h3>
+            <p class="product-price">S/ 169</p>
+          </div>
+        </div>
+
+<div class="product-card"
+             data-category="buzo"
+             data-price="169"
+             data-name="Buzo Premium Cotton"
+             data-colors="Negro,Gris,Azul Marino"
+             data-sizes="S,M,L,XL"
+             data-img="../../IMAGENES/Productos/Buzos/5.jpeg"
+             data-img2="../../IMAGENES/productos/Buzos/2.jpeg"
+             data-img3="../../IMAGENES/productos/Buzos/3.jpeg"
+             data-img4="../../IMAGENES/productos/Buzos/.jpeg">
+          <div class="product-image-wrap">
+            <img class="product-img" src="../../IMAGENES/Productos/Buzos/15.jpeg" alt="Buzo Premium Cotton"/>
+            <div class="product-overlay">
+              <button class="quick-add" onclick="openProductModal(this)">
+                <i class="fab fa-whatsapp"></i> Comprar
+              </button>
+            </div>
+            <button class="wishlist-heart" onclick="toggleWishlist(this)" aria-label="Guardar"><i class="far fa-heart"></i></button>
+            
+          </div>
+          <div class="product-info">
+            <h3 class="product-name">Buzo Premium Cotton</h3>
+            <p class="product-price">S/ 169</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- MID BANNER -->
+  <section class="mid-banner" id="ofertas">
+    <div class="mid-banner-content">
+      <p class="hero-eyebrow" style="color:rgba(255,255,255,0.7)">Tiempo Limitado</p>
+      <h2>ES TIEMPO DE<br/>RENACER</h2>
+      <p>Hasta 30% de descuento en piezas seleccionadas.</p>
+      <a href="ofertas.html" class="btn btn-primary-inverse" >Ver Ofertas</a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  </div>
+
+  <footer class="footer" id="contacto">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <img src="../../IMAGENES/Logo/logo-drk-blanco.png" alt="DRK Estilo Urbano" class="footer-logo"/>
+        <p>DERECK nace con la visión de redefinir la moda urbana masculina. Estilo, actitud y calidad en cada prenda.</p>
+        <div class="social-links">
+          <a href="https://www.instagram.com/aleripa_" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+          <a href="https://www.tiktok.com/@aleripa_" target="_blank" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+          <a href="https://wa.me/51970530749" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h5>Tienda</h5>
+        <a href="jeans.html">Jeans</a>
+        <a href="buzos.html">Buzos</a>
+        <a href="polos.html">Polos</a>
+        <a href="poleras.html">Poleras</a>
+        <a href="casacas.html">Casacas</a>
+        <a href="shorts.html">Shorts</a>
+        <a href="zapatillas.html">Zapatillas</a>
+        <a href="gorras.html">Gorras</a>
+        <a href="ofertas.html">Ofertas</a>
+      </div>
+      <div class="footer-col">
+        <h5>Contacto</h5>
+        <a href="https://wa.me/51970530749" target="_blank"><i class="fab fa-whatsapp"></i> +51 970 530 749</a>
+        <a href="https://www.google.com/maps/search/MERCADO+CENTRAL+VIRGEN+DEL+CARMEN+HUERTOS+DE+MANCHAY+PACHACAMAC+LIMA" target="_blank"><i class="fas fa-map-marker-alt"></i> Manchay — Pachacamac</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 DERECK Urban Style. Todos los derechos reservados.</p>
+    </div>
+  </footer>
+
+  <!-- PRODUCT MODAL (Talla / Color / WhatsApp) -->
+  <div class="modal-overlay" id="productModalOverlay" onclick="closeProductModal()"></div>
+  <div class="product-modal" id="productModal">
+    <div class="modal-drag-handle"></div>
+    <button class="modal-close" onclick="closeProductModal()" aria-label="Cerrar"><i class="fas fa-times"></i></button>
+
+    <!-- Imagen izquierda -->
+    <div class="modal-img placeholder-img" id="modalImgWrap">
+      <i class="fas fa-image"></i>
+    </div>
+
+    <!-- Panel de compra derecho -->
+    <div class="modal-info">
+      <h3 id="modalProductName">Nombre del producto</h3>
+
+      <div class="modal-price-row">
+        <span class="modal-price" id="modalProductPrice">S/ 0</span>
+        <span id="modalOriginalPrice"></span>
+      </div>
+
+      <div class="modal-divider"></div>
+
+      <!-- Talla -->
+      <div class="modal-field">
+        <label>
+          Talla
+          <span class="selected-val" id="modalSelectedSize">— elige una</span>
+        </label>
+        <div class="option-row" id="modalSizes"></div>
+      </div>
+
+      <!-- Color -->
+      <div class="modal-field">
+        <label>
+          Color
+          <span class="selected-val" id="modalSelectedColor">— elige uno</span>
+        </label>
+        <div class="color-row" id="modalColors"></div>
+      </div>
+
+      <!-- Cantidad -->
+      <div class="modal-bottom-row">
+        <div>
+          <div class="modal-field" style="margin-bottom:6px">
+            <label style="margin-bottom:8px">Cantidad</label>
+          </div>
+          <div class="qty-selector">
+            <button onclick="changeQty(-1)" aria-label="Restar">−</button>
+            <span id="modalQty">1</span>
+            <button onclick="changeQty(1)" aria-label="Sumar">+</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Resumen del pedido -->
+      <div class="modal-summary" id="modalSummary">
+        <div class="modal-summary-row">
+          <span>Producto</span>
+          <span id="sumName" style="font-weight:600;color:var(--text)">—</span>
+        </div>
+        <div class="modal-summary-row">
+          <span>Talla · Color</span>
+          <span id="sumOptions">—</span>
+        </div>
+        <div class="modal-summary-row">
+          <span>Cantidad</span>
+          <span id="sumQty">1</span>
+        </div>
+        <div class="modal-summary-row total">
+          <span>Total</span>
+          <span id="sumTotal" style="color:var(--brand)">S/ 0</span>
+        </div>
+      </div>
+
+      <!-- Botones de acción -->
+      <div class="modal-actions">
+        <button class="btn btn-whatsapp btn-full" onclick="sendToCart()">
+          <i class="fas fa-shopping-bag"></i> Agregar al carrito
+        </button>
+        <button class="btn btn-primary btn-full" onclick="buyNowWhatsApp()">
+          <i class="fab fa-whatsapp"></i> Comprar por WhatsApp
+        </button>
+      </div>
+    </div>
+  </div>
+    <!-- Carrito y Favoritos se cargan dinámicamente desde components/
+       (ver css/carrito.css, css/favoritos.css y js/main.js -> loadCartAndWishlist) -->
+  <div id="wishlistMount"></div>
+  <div id="cartMount"></div>
+
+  <!-- Floating WhatsApp Button -->
+  <a href="https://wa.me/51970530749?text=Hola%20DERECK%2C%20tengo%20una%20consulta" class="float-whatsapp" target="_blank" aria-label="WhatsApp">
+    <i class="fab fa-whatsapp"></i>
+  </a>
+  <div class="toast" id="toast"></div>
+
+  <script src="../../JS/transiciones.js"></script>
+  <script src="../../JS/menu.js"></script>
+  <script src="../../JS/bienvenida.js"></script>
+  <script src="../../JS/cuenta.js"></script>
+  <script src="../../JS/main.js"></script>
+</body>
+</html>

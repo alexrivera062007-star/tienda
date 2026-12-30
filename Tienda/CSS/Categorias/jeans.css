@@ -1,0 +1,16 @@
+.cat-jeans {
+  --accent: var(--brand);
+}
+
+.cat-jeans .product-tag:not(.oferta-tag) {
+  background: var(--accent);
+}
+
+.cat-jeans .product-info {
+  border-image: linear-gradient(90deg, var(--accent), transparent) 1 0 0 0;
+}
+
+.cat-jeans .product-card:hover {
+  border-color: var(--accent);
+  border-color: color-mix(in srgb, var(--accent) 35%, transparent);
+}

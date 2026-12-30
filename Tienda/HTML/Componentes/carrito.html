@@ -1,0 +1,37 @@
+<div class="cart-overlay" id="cartOverlay" onclick="closeCart()"></div>
+<aside class="cart-sidebar" id="cartSidebar" role="dialog" aria-modal="true" aria-labelledby="cartTitle" aria-hidden="true" tabindex="-1">
+  <header class="panel-head">
+    <div class="panel-wrap panel-head-inner">
+      <h3 class="panel-title" id="cartTitle">Mi carrito <span class="panel-count" id="cartHeadCount"></span></h3>
+      <button type="button" class="panel-close" onclick="closeCart()" aria-label="Cerrar carrito"><i class="fas fa-times"></i></button>
+    </div>
+  </header>
+
+  <div class="cart-body is-empty" id="cartBody">
+    <!-- Lista de prendas (la rellena renderCartItems en main.js) -->
+    <div class="cart-items" id="cartItems">
+      <div class="cart-empty">
+        <p>Tu carrito está vacío</p>
+        <a href="#nuevos" class="btn btn-primary" onclick="closeCart()">Ver Productos</a>
+      </div>
+    </div>
+
+    <!-- Resumen del pedido: columna fija a la derecha en escritorio, barra inferior en celular -->
+    <aside class="cart-summary" id="cartFooter" aria-label="Resumen del pedido" hidden>
+      <h4 class="cs-title">Resumen del pedido</h4>
+      <dl class="cs-rows">
+        <div class="cs-row"><dt id="cartSubLabel">Productos</dt><dd id="cartSubtotal">S/ 0.00</dd></div>
+        <div class="cs-row cs-row--sale" id="cartSavingsRow" hidden><dt>Descuentos</dt><dd id="cartSavings">− S/ 0.00</dd></div>
+      </dl>
+      <div class="cs-total">
+        <span>Total</span>
+        <strong id="cartTotal">S/ 0.00</strong>
+      </div>
+      <p class="cs-note">La disponibilidad y el costo de envío se confirman por WhatsApp.</p>
+      <button type="button" class="btn btn-whatsapp btn-full" onclick="checkoutWhatsApp()">
+        <i class="fab fa-whatsapp"></i> Finalizar pedido por WhatsApp
+      </button>
+      <button type="button" class="cs-continue" onclick="closeCart()">Seguir comprando</button>
+    </aside>
+  </div>
+</aside>

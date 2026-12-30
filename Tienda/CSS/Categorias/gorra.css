@@ -1,0 +1,14 @@
+.cat-gorra {
+  --accent: var(--brand);
+}
+.cat-gorra .product-tag:not(.oferta-tag) {
+  background: var(--accent);
+}
+
+.cat-gorra .product-info {
+  border-image: linear-gradient(90deg, var(--accent), transparent) 1 0 0 0;
+}
+.cat-gorra .product-card:hover {
+  border-color: var(--accent);
+  border-color: color-mix(in srgb, var(--accent) 35%, transparent);
+}

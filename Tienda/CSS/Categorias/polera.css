@@ -1,0 +1,16 @@
+.cat-polera {
+  --accent: var(--brand);
+}
+
+.cat-polera .product-tag:not(.oferta-tag) {
+  background: var(--accent);
+}
+
+.cat-polera .product-info {
+  border-image: linear-gradient(90deg, var(--accent), transparent) 1 0 0 0;
+}
+
+.cat-polera .product-card:hover {
+  border-color: var(--accent);
+  border-color: color-mix(in srgb, var(--accent) 35%, transparent);
+}
